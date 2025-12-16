@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator | Health Assessment</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Modern Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="/" class="logo">
+                <i class="fas fa-heartbeat logo-icon"></i>
+                <span class="logo-text">HealthMetrics</span>
+            </a>
+            
+            <nav class="main-nav">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-calculator nav-icon"></i>
+                    <span>Calculator</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-line nav-icon"></i>
+                    <span>Trends</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-book-medical nav-icon"></i>
+                    <span>Health</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-user-md nav-icon"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="action-btn">
+                    <i class="fas fa-download"></i>
+                    <span>Export</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <div class="badge-icon-wrapper">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <span class="badge-text">MEDICAL GRADE ACCURACY</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    Body Mass Index<br>
+                    <span class="gradient-text">Calculator</span>
+                </h1>
+                
+                <p class="hero-description">
+                    Understand your body composition with medical-grade accuracy. 
+                    Track trends and get personalized insights.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value">98.7%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">18.5–24.9</div>
+                        <div class="stat-label">Healthy Range</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">A+</div>
+                        <div class="stat-label">Medical Grade</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="bmi-dial">
+                    <div class="dial-inner">
+                        <div id="dial-value" class="dial-value">--</div>
+                        <div class="dial-label">BMI</div>
+                    </div>
+                    <div class="dial-ring"></div>
+                    <div class="dial-progress"></div>
+                </div>
+                <div class="visual-dots">
+                    <div class="dot dot-1"></div>
+                    <div class="dot dot-2"></div>
+                    <div class="dot dot-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section class="calculator-section">
+            <div class="section-header">
+                <h2><i class="fas fa-calculator"></i> Calculate Your BMI</h2>
+                <p class="section-subtitle">Enter your measurements for instant analysis</p>
+            </div>
+
+            <div class="calculator-card">
+                <form id="bmi-form" class="calculator-form">
+                    <!-- Weight Input -->
+                    <div class="input-group">
+                        <label class="input-label">
+                            <i class="fas fa-weight-scale"></i>
+                            <span>Weight</span>
+                            <span class="label-hint">in kilograms</span>
+                        </label>
+                        
+                        <div class="input-with-unit">
+                            <input type="number" 
+                                   id="weight" 
+                                   name="weight" 
+                                   step="0.1" 
+                                   min="20" 
+                                   max="300" 
+                                   value="55"
+                                   placeholder="0.0"
+                                   class="input-field"
+                                   required>
+                            <span class="input-unit">kg</span>
+                        </div>
+                        
+                        <div class="input-slider">
+                            <input type="range" 
+                                   min="20" 
+                                   max="300" 
+                                   value="55" 
+                                   class="slider" 
+                                   id="weight-slider">
+                            <div class="slider-ticks">
+                                <span>20</span>
+                                <span>160</span>
+                                <span>300</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Height Input -->
+                    <div class="input-group">
+                        <label class="input-label">
+                            <i class="fas fa-ruler-combined"></i>
+                            <span>Height</span>
+                            <span class="label-hint">in meters</span>
+                        </label>
+                        
+                        <div class="input-with-unit">
+                            <input type="number" 
+                                   id="height" 
+                                   name="height" 
+                                   step="0.01" 
+                                   min="0.5" 
+                                   max="2.5" 
+                                   value="1.67"
+                                   placeholder="0.00"
+                                   class="input-field"
+                                   required>
+                            <span class="input-unit">m</span>
+                        </div>
+                        
+                        <div class="quick-select">
+                            <div class="select-label">Common heights:</div>
+                            <div class="select-buttons">
+                                <button type="button" class="select-button" data-height="1.60">
+                                    <span>1.60 m</span>
+                                    <span class="select-hint">(5'3")</span>
+                                </button>
+                                <button type="button" class="select-button active" data-height="1.67">
+                                    <span>1.67 m</span>
+                                    <span class="select-hint">(5'6")</span>
+                                </button>
+                                <button type="button" class="select-button" data-height="1.75">
+                                    <span>1.75 m</span>
+                                    <span class="select-hint">(5'9")</span>
+                                </button>
+                                <button type="button" class="select-button" data-height="1.83">
+                                    <span>1.83 m</span>
+                                    <span class="select-hint">(6'0")</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculate Button -->
+                    <button type="submit" class="calculate-btn">
+                        <i class="fas fa-calculator"></i>
+                        <span>Calculate BMI</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- Results Section -->
+                <div id="result" class="results-section hidden">
+                    <div class="results-header">
+                        <h3><i class="fas fa-chart-line"></i> Health Assessment</h3>
+                        <div class="results-actions">
+                            <button class="icon-button">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                            <button class="icon-button">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="results-grid">
+                        <!-- BMI Value Card -->
+                        <div class="result-card primary">
+                            <div class="card-header">
+                                <i class="fas fa-heartbeat"></i>
+                                <span>Body Mass Index</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="bmi-display">
+                                    <div id="bmi-value" class="bmi-value">--</div>
+                                    <div id="bmi-category" class="bmi-category">--</div>
+                                </div>
+                                <div class="bmi-status" id="bmi-status">Enter measurements above</div>
+                            </div>
+                        </div>
+
+                        <!-- Details Card -->
+                        <div class="result-card">
+                            <div class="card-header">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Details</span>
+                            </div>
+                            <div class="details-grid">
+                                <div class="detail">
+                                    <div class="detail-label">Weight</div>
+                                    <div id="detail-weight" class="detail-value">-- kg</div>
+                                </div>
+                                <div class="detail">
+                                    <div class="detail-label">Height</div>
+                                    <div id="detail-height" class="detail-value">-- m</div>
+                                </div>
+                                <div class="detail">
+                                    <div class="detail-label">Analysis</div>
+                                    <div id="detail-analysis" class="detail-value">--</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BMI Scale -->
+                    <div class="bmi-scale">
+                        <div class="scale-header">
+                            <span>BMI Classification</span>
+                            <span id="scale-position" class="scale-position">--</span>
+                        </div>
+                        <div class="scale-track">
+                            <div class="scale-segment underweight">
+                                <div class="segment-label">Underweight</div>
+                                <div class="segment-range">&lt; 18.5</div>
+                            </div>
+                            <div class="scale-segment normal">
+                                <div class="segment-label">Normal</div>
+                                <div class="segment-range">18.5–24.9</div>
+                            </div>
+                            <div class="scale-segment overweight">
+                                <div class="segment-label">Overweight</div>
+                                <div class="segment-range">25–29.9</div>
+                            </div>
+                            <div class="scale-segment obese">
+                                <div class="segment-label">Obese</div>
+                                <div class="segment-range">≥ 30</div>
+                            </div>
+                            <div id="bmi-indicator" class="bmi-indicator">
+                                <div class="indicator-dot"></div>
+                                <div class="indicator-label">You</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personalized Insights -->
+                    <div class="insights-card">
+                        <div class="insights-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h4>Personalized Insights</h4>
+                        </div>
+                        <div id="bmi-message" class="insights-text">
+                            Your BMI is 19.72, which is classified as "Normal weight".
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Display -->
+                <div id="error" class="error-card hidden">
+                    <div class="error-content">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <div class="error-title">Unable to Calculate</div>
+                            <div id="error-message" class="error-text">
+                                Please check your inputs and try again.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Health Insights Section -->
+        <section class="health-insights">
+            <div class="section-header">
+                <h2><i class="fas fa-brain"></i> Health Insights</h2>
+                <p class="section-subtitle">Expert recommendations for optimal health</p>
+            </div>
+
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-icon nutrition">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3>Nutrition Balance</h3>
+                    <p>Maintain a diet rich in whole foods, vegetables, and lean proteins for optimal weight management.</p>
+                    <button class="insight-button">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-icon exercise">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Activity Level</h3>
+                    <p>150 minutes of moderate exercise weekly supports healthy BMI and overall cardiovascular health.</p>
+                    <button class="insight-button">
+                        <span>View Plans</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-icon sleep">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3>Sleep Quality</h3>
+                    <p>7-9 hours of quality sleep regulates hormones that control appetite and metabolism.</p>
+                    <button class="insight-button">
+                        <span>Track Sleep</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-heartbeat footer-logo"></i>
+                    <div class="footer-text">
+                        <div class="footer-title">Health Metrics</div>
+                        <div class="footer-subtitle">Medical-grade health analysis</div>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#" class="footer-link">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Privacy</span>
+                    </a>
+                    <a href="#" class="footer-link">
+                        <i class="fas fa-file-contract"></i>
+                        <span>Terms</span>
+                    </a>
+                    <a href="#" class="footer-link">
+                        <i class="fas fa-headset"></i>
+                        <span>Support</span>
+                    </a>
+                </div>
+
+                <div class="footer-legal">
+                    <p>BMI Calculator is for informational purposes only. Not a substitute for professional medical advice.</p>
+                    <p class="copyright">© 2023 Health Metrics. All measurements are approximate.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
